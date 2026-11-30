@@ -142,14 +142,39 @@ def wikidata_qid_for_inat(taxon_id):
     return _memoized("wikidata", str(taxon_id), compute)
 
 
+PHOTO_QID = "Q125191"  # Wikidata: photograph - excluded from the broader fallback below
+
+
 def commons_illustration(qid):
-    """Search Commons for files that depict the taxon and are typed as illustrations.
-    Q178659 = illustration. P687 = BHL page ID (restricts to BHL-sourced files)."""
+    """Search Commons for files that depict the taxon. Tries a strict, high-confidence
+    search first (typed as illustration, Q178659, and sourced from BHL, P687). Many
+    genuine historical plates aren't tagged that completely in Wikidata, though - found
+    by testing against species that came up empty here - so this falls back to anything
+    depicting the taxon that isn't explicitly typed as a photograph."""
     return _memoized("commons", qid, lambda: _commons_illustration_live(qid))
 
 
 def _commons_illustration_live(qid):
-    search = f"haswbstatement:P180={qid} haswbstatement:P31=Q178659 haswbstatement:P687"
+    strict = f"haswbstatement:P180={qid} haswbstatement:P31=Q178659 haswbstatement:P687"
+    art = _commons_search(strict)
+    if art:
+        return art
+    # Depicting the taxon isn't enough on its own - plenty of modern photos depict a
+    # species too. Most of Commons' structured data is too incomplete to positively
+    # confirm "this is an illustration" (tried that: species with real, good historical
+    # plates often have zero files typed with any artwork P31 value at all), so this
+    # excludes what it can instead: anything explicitly typed as a photograph, plus the
+    # single most common systematic false-positive pattern found by testing - a photo
+    # reimported from iNaturalist, which would just be redundant with --photo anyway.
+    broad = (f"haswbstatement:P180={qid} -haswbstatement:P31={PHOTO_QID} "
+             f'-intitle:"imported from iNaturalist"')
+    art = _commons_search(broad)
+    if art:
+        art["illustration_confidence"] = "untyped"  # not Wikidata-confirmed as an illustration
+    return art
+
+
+def _commons_search(search):
     data = http_json("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": search, "gsrnamespace": 6, "gsrlimit": 10,
@@ -294,7 +319,10 @@ def find_all_art_candidates(obs, cache):
             art = None
         if art:
             art["wikidata"] = qid
-            candidates.append({"label": f"Commons ({rank})", "art": art, "matched": tid, "default": False})
+            label = f"Commons ({rank})"
+            if art.get("illustration_confidence") == "untyped":
+                label += " - unconfirmed type"
+            candidates.append({"label": label, "art": art, "matched": tid, "default": False})
 
     try:
         art = phylopic_silhouette(obs["taxon"]["name"])

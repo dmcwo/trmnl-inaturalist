@@ -125,10 +125,11 @@ Put `regular.ttf`, `bold.ttf`, and `italic.ttf` in `fonts/`. The bundled files a
 
 1. `cache.json`
 2. Wikimedia Commons: files that depict the taxon's Wikidata item (joined via iNat taxon ID, P3151), typed as illustration, with a BHL page ID
-3. Repeat step 2 for the genus and family
-4. PhyloPic silhouette (via GBIF name match)
-5. The observation's own photo (skip with `--no-photo-fallback`)
-6. No art: text-only layout
+3. If that finds nothing: the same Commons depicts-search without the type/BHL requirement, excluding anything explicitly typed as a photograph or reimported from iNaturalist. Many genuine historical plates simply aren't Wikidata-tagged as "illustration" at all (confirmed by testing - species with real botanical atlas plates often have zero files typed with any artwork statement). This catches those, but can't be made fully precise from Commons' structured data alone, since plenty of files have no type statement at all, typed or not - matches from this tier are labeled "unconfirmed type" in `--curate`'s candidate menu, exactly the kind of thing curatorial review exists to catch.
+4. Repeat steps 2-3 for the genus and family
+5. PhyloPic silhouette (via GBIF name match)
+6. The observation's own photo (skip with `--no-photo-fallback`)
+7. No art: text-only layout
 
 Even with the photo-specific processing mode (see "Tuning the image"), not every photo comes out well — a genuinely cluttered or low-contrast shot can still look rough at 2-bit. That's exactly what `--curate` is for: compare it against the other options before committing to one.
 
