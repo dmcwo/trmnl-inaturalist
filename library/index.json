@@ -1,5 +1,84 @@
 [
   {
+    "file": "2025-05-10-western-bluebird-280049609.png",
+    "generated_at": "2026-11-30T21:08:13+00:00",
+    "bytes": 15719,
+    "observation": {
+      "id": 280049609,
+      "observed_on": "2025-05-10",
+      "place_guess": "Balboa Park, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 12937,
+      "name": "Sialia mexicana",
+      "common_name": "Western Bluebird",
+      "matched_id": 12937
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/502938740/square.jpeg",
+      "page": "https://www.inaturalist.org/observations/280049609",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-03-brush-rabbit-278100147.png",
+    "generated_at": "2026-11-30T20:30:29+00:00",
+    "bytes": 24873,
+    "observation": {
+      "id": 278100147,
+      "observed_on": "2025-05-03",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 43112,
+      "name": "Sylvilagus bachmani",
+      "common_name": "Brush Rabbit",
+      "matched_id": 43112
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/499343843/square.jpeg",
+      "page": "https://www.inaturalist.org/observations/278100147",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-03-california-towhee-278099214.png",
+    "generated_at": "2026-11-30T20:29:42+00:00",
+    "bytes": 5590,
+    "observation": {
+      "id": 278099214,
+      "observed_on": "2025-05-03",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 73044,
+      "name": "Melozone crissalis",
+      "common_name": "California Towhee",
+      "matched_id": 73044
+    },
+    "art": {
+      "source": "phylopic",
+      "url": "https://images.phylopic.org/images/9107b34a-3587-43dc-88c0-50fd651bfa7d/raster/1536x1096.png",
+      "page": "https://www.phylopic.org/images/9107b34a-3587-43dc-88c0-50fd651bfa7d",
+      "credit": "Silhouette via PhyloPic",
+      "artist": "Andy Wilson",
+      "license": "CC0"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
     "file": "2025-05-11-california-towhee-280292331.png",
     "generated_at": "2026-11-26T17:45:21+00:00",
     "bytes": 11418,
