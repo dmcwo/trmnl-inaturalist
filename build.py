@@ -44,6 +44,7 @@ LIBRARY_DIR = ROOT / "library"     # published archive: one PNG per run, plus la
 LIBRARY_INDEX = LIBRARY_DIR / "index.json"
 CURRENT_PNG = LIBRARY_DIR / "current.png"       # what TRMNL's Alias plugin points at
 ROTATION_STATE = LIBRARY_DIR / "rotation_state.json"  # just {"last_shown": "<file>"}
+SKIPPED_PATH = LIBRARY_DIR / "skipped.json"  # {"<obs id>": {common_name, taxon_name, ...}}
 REVIEW_DIR = ROOT / "review"        # local scratch (gitignored): --curate's candidate sheet
 
 _session = requests.Session()  # connection keep-alive across the many lookups one run makes
@@ -585,6 +586,9 @@ def main():
                           "chronological round-robin, skipping skip_rotation'd ones. "
                           "No iNat/Wikidata/Commons calls; what the scheduled GitHub "
                           "Action runs. Exits after.")
+    ap.add_argument("--revisit-skipped", action="store_true",
+                     help="with --curate, review exactly the observations you previously "
+                          "skipped (library/skipped.json) instead of the usual queue")
     args = ap.parse_args()
     if args.seed is not None:
         random.seed(args.seed)
@@ -763,6 +767,30 @@ def run_reset(scope):
           + (" Cleared cache.json too." if scope == "all" else " cache.json left as-is."))
 
 
+def record_skip(obs):
+    """Remember an observation skipped in --curate, so --revisit-skipped can pull up
+    exactly that set later rather than mixing it back in with everything else."""
+    skipped = json.loads(SKIPPED_PATH.read_text()) if SKIPPED_PATH.exists() else {}
+    t = obs["taxon"]
+    skipped[str(obs.get("id"))] = {
+        "common_name": t.get("preferred_common_name") or t["name"],
+        "taxon_name": t["name"],
+        "observed_on": obs.get("observed_on"),
+        "skipped_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    }
+    SKIPPED_PATH.write_text(json.dumps(skipped, indent=2))
+
+
+def clear_skip(obs_id):
+    """Once an observation is actually archived (by any route), it's no longer 'skipped' -
+    drop it from the tracked set so it doesn't linger there after being resolved."""
+    if not SKIPPED_PATH.exists():
+        return
+    skipped = json.loads(SKIPPED_PATH.read_text())
+    if skipped.pop(str(obs_id), None) is not None:
+        SKIPPED_PATH.write_text(json.dumps(skipped, indent=2))
+
+
 def set_skip_rotation(obs_id, skip):
     """Mark (or clear) a library entry to be excluded from device rotation, without
     deleting it - for entries that aren't worth fixing but are fine to keep on record."""
@@ -915,6 +943,8 @@ def build_and_archive(obs, art, matched, cache, args, layout=None, rotate_overri
         "layout": layout,
     })
     LIBRARY_INDEX.write_text(json.dumps(entries, indent=2))
+    if obs.get("id") is not None:
+        clear_skip(obs["id"])
 
     return {"skipped": False, "file": filename, "art_source": art.get("source") if art else "none"}
 
@@ -927,9 +957,19 @@ def run_curate(args):
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
     OUT_DIR.mkdir(exist_ok=True)
 
-    count = 100_000 if args.all else args.count if args.count > 1 else 200
-    queue = [o for o in pick_recent(args.user, count, order=args.order)
-             if not (LIBRARY_DIR / library_filename(o)).exists()]
+    if args.revisit_skipped:
+        skipped_ids = list(json.loads(SKIPPED_PATH.read_text())) if SKIPPED_PATH.exists() else []
+        if not skipped_ids:
+            print("Nothing skipped to revisit.")
+            return
+        data = http_json("https://api.inaturalist.org/v1/observations", {"id": ",".join(skipped_ids)})
+        fetched = [o for o in data.get("results", []) if o.get("taxon")]
+        queue = sorted(fetched, key=lambda o: o.get("observed_on") or "",
+                       reverse=(args.order == "desc"))
+    else:
+        count = 100_000 if args.all else args.count if args.count > 1 else 200
+        queue = [o for o in pick_recent(args.user, count, order=args.order)
+                 if not (LIBRARY_DIR / library_filename(o)).exists()]
     if not queue:
         print("Nothing new to review.")
         return
@@ -985,6 +1025,7 @@ def run_curate(args):
             elif command == "q":
                 quit_now = True
             elif command == "s":
+                record_skip(obs)
                 skipped += 1
                 picked = "skip"
             elif num_token is None:
