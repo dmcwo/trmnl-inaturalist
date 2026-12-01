@@ -87,5 +87,24 @@
     "license": "CC BY 4.0",
     "illustration_confidence": "untyped",
     "wikidata": "Q22019793"
+  },
+  "6358": {
+    "source": "bhl",
+    "url": "https://www.biodiversitylibrary.org/pageimage/39878632",
+    "page": "https://www.biodiversitylibrary.org/page/39878632",
+    "credit": "Histoire naturelle des oiseaux-mouches, ou, Colibris constituant la famille des trochilid\u00e9s",
+    "date": "1874",
+    "license": "Public domain"
+  },
+  "76955": {
+    "source": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_%2836444486216%29.jpg/1280px-E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_%2836444486216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_(36444486216).jpg",
+    "credit": "E20170810-0001\u2014Eriodictyon crassifolium var crassifolium\u2014RPBG (36444486216)",
+    "artist": "John Rusk from Berkeley, CA, United States of America",
+    "date": "2017-08-10 23:40",
+    "license": "CC BY 2.0",
+    "illustration_confidence": "untyped",
+    "wikidata": "Q5389331"
   }
 }

@@ -1,5 +1,299 @@
 [
   {
+    "file": "2025-05-19-house-finch-282553913.png",
+    "generated_at": "2026-12-01T21:59:57+00:00",
+    "bytes": 31537,
+    "observation": {
+      "id": 282553913,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 199840,
+      "name": "Haemorhous mexicanus",
+      "common_name": "House Finch",
+      "matched_id": 199840
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650513/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553913",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-19-thick-leaved-yerba-santa-282553914.png",
+    "generated_at": "2026-12-01T21:59:07+00:00",
+    "bytes": 13960,
+    "observation": {
+      "id": 282553914,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 76955,
+      "name": "Eriodictyon crassifolium",
+      "common_name": "Thick-leaved Yerba Santa",
+      "matched_id": 76955
+    },
+    "art": {
+      "source": "commons",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_%2836444486216%29.jpg/1280px-E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_%2836444486216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:E20170810-0001%E2%80%94Eriodictyon_crassifolium_var_crassifolium%E2%80%94RPBG_(36444486216).jpg",
+      "credit": "E20170810-0001\u2014Eriodictyon crassifolium var crassifolium\u2014RPBG (36444486216)",
+      "artist": "John Rusk from Berkeley, CA, United States of America",
+      "date": "2017-08-10 23:40",
+      "license": "CC BY 2.0",
+      "illustration_confidence": "untyped",
+      "wikidata": "Q5389331"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-lesser-goldfinch-282553918.png",
+    "generated_at": "2026-12-01T21:58:19+00:00",
+    "bytes": 13610,
+    "observation": {
+      "id": 282553918,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 145308,
+      "name": "Spinus psaltria",
+      "common_name": "Lesser Goldfinch",
+      "matched_id": 145308
+    },
+    "art": {
+      "source": "commons",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Recueil_de_divers_oiseaux_%C3%A9trangers_et_peu_communs_%28Tab._XXIII%29_BHL41947928.jpg/1280px-Recueil_de_divers_oiseaux_%C3%A9trangers_et_peu_communs_%28Tab._XXIII%29_BHL41947928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Recueil_de_divers_oiseaux_%C3%A9trangers_et_peu_communs_(Tab._XXIII)_BHL41947928.jpg",
+      "credit": "Recueil de divers oiseaux \u00e9trangers et peu communs (Tab. XXIII) BHL41947928",
+      "artist": "Catesby, Mark; Edwards, George; Edwards, George; Huth, Georg Leonhart; Seligmann, Johann Michael",
+      "date": "(1771-1772)",
+      "license": "Public domain",
+      "wikidata": "Q27075863"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-western-honey-bee-282553919.png",
+    "generated_at": "2026-12-01T21:57:28+00:00",
+    "bytes": 19251,
+    "observation": {
+      "id": 282553919,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 47219,
+      "name": "Apis mellifera",
+      "common_name": "Western Honey Bee",
+      "matched_id": 47219
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650538/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553919",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-anna-s-hummingbird-282553921.png",
+    "generated_at": "2026-12-01T21:56:47+00:00",
+    "bytes": 20779,
+    "observation": {
+      "id": 282553921,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 6317,
+      "name": "Calypte anna",
+      "common_name": "Anna's Hummingbird",
+      "matched_id": 6317
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650539/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553921",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-spotted-towhee-282553926.png",
+    "generated_at": "2026-12-01T21:54:44+00:00",
+    "bytes": 25398,
+    "observation": {
+      "id": 282553926,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 9420,
+      "name": "Pipilo maculatus",
+      "common_name": "Spotted Towhee",
+      "matched_id": 9420
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650582/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553926",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-ash-throated-flycatcher-282553933.png",
+    "generated_at": "2026-12-01T21:44:28+00:00",
+    "bytes": 48565,
+    "observation": {
+      "id": 282553933,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 16010,
+      "name": "Myiarchus cinerascens",
+      "common_name": "Ash-throated Flycatcher",
+      "matched_id": 16010
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650620/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553933",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-18-seven-spotted-lady-beetle-282148503.png",
+    "generated_at": "2026-12-01T21:43:26+00:00",
+    "bytes": 21127,
+    "observation": {
+      "id": 282148503,
+      "observed_on": "2025-05-18",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 51702,
+      "name": "Coccinella septempunctata",
+      "common_name": "Seven-spotted Lady Beetle",
+      "matched_id": 51702
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/506887014/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282148503",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-18-desert-cottontail-282152962.png",
+    "generated_at": "2026-12-01T21:42:45+00:00",
+    "bytes": 37185,
+    "observation": {
+      "id": 282152962,
+      "observed_on": "2025-05-18",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 43115,
+      "name": "Sylvilagus audubonii",
+      "common_name": "Desert Cottontail",
+      "matched_id": 43115
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/506896349/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282152962",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-18-marine-blue-282146883.png",
+    "generated_at": "2026-12-01T21:42:23+00:00",
+    "bytes": 27498,
+    "observation": {
+      "id": 282146883,
+      "observed_on": "2025-05-18",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 59152,
+      "name": "Leptotes marina",
+      "common_name": "Marine Blue",
+      "matched_id": 59152
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/506885644/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282146883",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-11-rufous-allen-s-and-allied-hummingbirds-280295149.png",
+    "generated_at": "2026-12-01T21:40:57+00:00",
+    "bytes": 11024,
+    "observation": {
+      "id": 280295149,
+      "observed_on": "2025-05-11",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 6358,
+      "name": "Selasphorus",
+      "common_name": "Rufous, Allen's, and Allied Hummingbirds",
+      "matched_id": 6358
+    },
+    "art": {
+      "source": "bhl",
+      "url": "https://www.biodiversitylibrary.org/pageimage/39878632",
+      "page": "https://www.biodiversitylibrary.org/page/39878632",
+      "credit": "Histoire naturelle des oiseaux-mouches, ou, Colibris constituant la famille des trochilid\u00e9s",
+      "date": "1874",
+      "license": "Public domain"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
     "file": "2025-05-18-mourning-dove-282146442.png",
     "generated_at": "2026-12-01T05:29:50+00:00",
     "bytes": 36409,
