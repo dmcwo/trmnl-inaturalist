@@ -1,5 +1,57 @@
 [
   {
+    "file": "2025-05-20-western-fence-lizard-282782128.png",
+    "generated_at": "2026-12-01T22:06:06+00:00",
+    "bytes": 36128,
+    "observation": {
+      "id": 282782128,
+      "observed_on": "2025-05-20",
+      "place_guess": "Caminito Alvarez, San Diego, CA, US",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 36204,
+      "name": "Sceloporus occidentalis",
+      "common_name": "Western Fence Lizard",
+      "matched_id": 36204
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/508077908/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282782128",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-19-monarch-282553912.png",
+    "generated_at": "2026-12-01T22:05:31+00:00",
+    "bytes": 22263,
+    "observation": {
+      "id": 282553912,
+      "observed_on": "2025-05-19",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 48662,
+      "name": "Danaus plexippus",
+      "common_name": "Monarch",
+      "matched_id": 48662
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/507650516/large.jpg",
+      "page": "https://www.inaturalist.org/observations/282553912",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
     "file": "2025-05-19-house-finch-282553913.png",
     "generated_at": "2026-12-01T21:59:57+00:00",
     "bytes": 31537,

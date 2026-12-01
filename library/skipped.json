@@ -3,6 +3,12 @@
     "common_name": "Pacific Velvet Ant",
     "taxon_name": "Dasymutilla aureola",
     "observed_on": "2025-05-16",
-    "skipped_at": "2026-12-01T21:41:34+00:00"
+    "skipped_at": "2026-12-01T22:04:25+00:00"
+  },
+  "280293028": {
+    "common_name": "California Towhee",
+    "taxon_name": "Melozone crissalis",
+    "observed_on": "2025-05-11",
+    "skipped_at": "2026-12-01T22:04:13+00:00"
   }
 }
