@@ -229,8 +229,13 @@ def _phylopic_silhouette_live(scientific_name):
     key = m.get("usageKey")
     if not key:
         return None
-    data = http_json("https://api.phylopic.org/resolve/gbif.org/species",
-                     {"objectIDs": key, "embed_primaryImage": "true"})
+    try:
+        data = http_json("https://api.phylopic.org/resolve/gbif.org/species",
+                         {"objectIDs": key, "embed_primaryImage": "true"})
+    except requests.HTTPError as e:
+        if e.response is not None and e.response.status_code == 404:
+            return None  # no PhyloPic silhouette for this species - normal, not an error
+        raise
     img = data.get("_embedded", {}).get("primaryImage")
     if not img:
         return None
@@ -270,21 +275,30 @@ def bhl_illustration(scientific_name):
     slipped through in testing. Scoping to pre-1930 titles helps a lot (old natural
     history books overwhelmingly dedicate one page to one species) but this is still
     noisier than the Commons tiers or PhyloPic - lean on curatorial review for this one.
-    No API key configured -> quietly unavailable, not an error."""
+    No API key configured -> quietly unavailable, not an error.
+
+    Returns a list (possibly empty), one entry per distinct title - there's often more
+    than one eligible match, and which one is actually good varies, so this surfaces all
+    of them (deduped to one page per title) rather than silently picking just one."""
     key = _bhl_api_key()
     if not key:
-        return None
-    return _memoized("bhl", scientific_name, lambda: _bhl_illustration_live(scientific_name, key))
+        return []
+    # `or []` normalizes a stale None cached by an earlier version of this function
+    # (before it returned a list) - not just this machine's .api_cache.json, anyone's.
+    return _memoized("bhl", scientific_name, lambda: _bhl_illustration_live(scientific_name, key)) or []
 
 
 def _bhl_illustration_live(scientific_name, key):
     data = http_json("https://www.biodiversitylibrary.org/api3", {
         "op": "GetNameMetadata", "name": scientific_name, "format": "json", "apikey": key,
     })
-    if data.get("Status") != "ok" or not data.get("Result"):
-        return None
-    candidates = []
-    for title in data["Result"][0].get("Titles", []):
+    # A genuine zero-match response is still Status "ok", with Result: [null] - a
+    # non-empty list containing None, not an empty one, so this needs its own check.
+    results = data.get("Result") or []
+    if data.get("Status") != "ok" or not results or not results[0]:
+        return []
+    by_title = {}
+    for title in results[0].get("Titles", []):
         year = _bhl_title_year(title.get("PublicationDate"))
         if year is None or year >= 1930:
             continue
@@ -292,18 +306,20 @@ def _bhl_illustration_live(scientific_name, key):
             for page in item.get("Pages", []):
                 types = [pt["PageTypeName"] for pt in page.get("PageTypes", [])]
                 if "Illustration" in types:
-                    candidates.append((title, page, year))
-    if not candidates:
-        return None
-    title, page, year = random.choice(candidates)
-    return {
-        "source": "bhl",
-        "url": page["FullSizeImageUrl"],
-        "page": page["PageUrl"],
-        "credit": title.get("ShortTitle") or "",
-        "date": str(year),
-        "license": "Public domain",
-    }
+                    by_title.setdefault(title["TitleID"], (title, page, year))  # first page per title is enough
+    matches = list(by_title.values())
+    random.shuffle(matches)
+    return [
+        {
+            "source": "bhl",
+            "url": page["FullSizeImageUrl"],
+            "page": page["PageUrl"],
+            "credit": title.get("ShortTitle") or "",
+            "date": str(year),
+            "license": "Public domain",
+        }
+        for title, page, year in matches
+    ]
 
 
 def inat_photo_art(obs):
@@ -320,6 +336,22 @@ def inat_photo_art(obs):
         "credit": "Your observation photo",
         "artist": p.get("attribution") or "",
     }
+
+
+def build_custom_art(source_input):
+    """A curator-supplied image from --curate's custom-image option: a URL (downloaded
+    like any other source) or a local file path (expanded, read directly). Returns None
+    - printing why - for empty input or a local path that doesn't exist."""
+    if not source_input:
+        return None
+    if source_input.startswith("http://") or source_input.startswith("https://"):
+        return {"source": "custom", "url": source_input, "page": source_input, "credit": "Custom image"}
+    p = Path(source_input).expanduser()
+    if not p.exists():
+        print(f"    File not found: {p}")
+        return None
+    return {"source": "custom", "url": str(p), "page": str(p),
+            "credit": p.stem.replace("_", " ").replace("-", " ")}
 
 
 def _strip_html(s):
@@ -371,11 +403,12 @@ def find_art(obs, cache):
         cache[str(obs["taxon"]["id"])] = art
         return art, obs["taxon"]["id"]
     try:
-        art = bhl_illustration(obs["taxon"]["name"])
+        bhl_arts = bhl_illustration(obs["taxon"]["name"])
     except Exception as e:
         print(f"  BHL lookup failed: {e}")
-        art = None
-    if art:
+        bhl_arts = []
+    if bhl_arts:
+        art = random.choice(bhl_arts)
         cache[str(obs["taxon"]["id"])] = art
         return art, obs["taxon"]["id"]
     return None, None
@@ -420,12 +453,14 @@ def find_all_art_candidates(obs, cache):
         candidates.append({"label": "PhyloPic silhouette", "art": art, "matched": obs["taxon"]["id"], "default": False})
 
     try:
-        art = bhl_illustration(obs["taxon"]["name"])
+        bhl_arts = bhl_illustration(obs["taxon"]["name"])
     except Exception as e:
         print(f"  BHL lookup failed: {e}")
-        art = None
-    if art:
-        candidates.append({"label": "BHL (unconfirmed match)", "art": art, "matched": obs["taxon"]["id"], "default": False})
+        bhl_arts = []
+    for art in bhl_arts[:3]:  # cap it - BHL sometimes has several eligible titles
+        bits = " - ".join(b for b in (art.get("credit"), art.get("date")) if b)
+        label = f"BHL (unconfirmed match){': ' + bits if bits else ''}"
+        candidates.append({"label": label, "art": art, "matched": obs["taxon"]["id"], "default": False})
 
     photo_art = inat_photo_art(obs)
     if photo_art:
@@ -976,8 +1011,12 @@ def build_and_archive(obs, art, matched, cache, args, layout=None, rotate_overri
 
     raw = None
     if art:
-        raw = Image.open(args.art) if art.get("source") == "local" else \
-            Image.open(io.BytesIO(http_bytes(art["url"])))
+        if art.get("source") == "local":
+            raw = Image.open(args.art)
+        elif art.get("source") == "custom" and not art["url"].startswith(("http://", "https://")):
+            raw = Image.open(art["url"])  # a local path, stored directly in the art dict
+        else:
+            raw = Image.open(io.BytesIO(http_bytes(art["url"])))
     note = ""
     if art and matched and matched != obs["taxon"]["id"]:
         note = "Plate shows a related taxon (matched higher in the tree)"
@@ -991,7 +1030,7 @@ def build_and_archive(obs, art, matched, cache, args, layout=None, rotate_overri
         raw = raw.transpose({90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180,
                               270: Image.Transpose.ROTATE_90}[rotate])
 
-    mode = "photo" if art and art.get("source") == "inat" else "line_art"
+    mode = "photo" if art and art.get("source") in ("inat", "custom") else "line_art"
     art_img = to_four_gray(raw, (ART_W - 30, H - 40), mode=mode) if raw is not None else None
     screen = compose(obs, art, art_img, note, layout=layout)
 
@@ -1081,9 +1120,12 @@ def run_curate(args):
 
         candidates = find_all_art_candidates(obs, cache)
         if not candidates:
-            print("  No art candidates at all (no photo, no historical art) - archiving text-only.")
-            result = build_and_archive(obs, None, None, cache, args)
-            print(f"  -> {result['file']}  (none)\n")
+            print("  No automatic art candidates found (no photo, no historical art).")
+            source_input = input("    Provide a custom image (URL or local path), "
+                                  "or Enter to archive text-only: ").strip()
+            art = build_custom_art(source_input) if source_input else None
+            result = build_and_archive(obs, art, obs["taxon"]["id"] if art else None, cache, args)
+            print(f"  -> {result['file']}  ({result['art_source']})\n")
             built += 1
             continue
 
@@ -1094,16 +1136,34 @@ def run_curate(args):
         print(f"  Candidates: {sheet_path} (Quick Look it again each round - spacebar in Finder)")
         for n, cand in enumerate(candidates, 1):
             star = "  (cached pick)" if cand.get("default") else ""
+            source_url = cand["art"].get("page") or cand["art"].get("url") or ""
             print(f"    [{n}] {cand['label']}{star}")
+            if source_url:
+                print(f"        {source_url}")
+        custom_index = len(candidates) + 1
+        print(f"    [{custom_index}] Custom image (provide URL or local path)")
 
         # Invalid input re-prompts for this same observation - never silently abandons it.
         # Space-separated tokens in any order: a candidate number, l/r for image side,
         # and/or a rotation (90/180/270, or 0 to cancel one) - e.g. "2 r 90", or just "90"
         # alone to rotate the default pick. No separate step; it rides on the same answer.
+        # The custom-image choice is handled first and separately: "N <url-or-path>", with
+        # the rest of the line taken as-is (not further tokenized, so a path with spaces
+        # in it works) - and prompted for separately if you just type the number alone.
         picked, quit_now, layout, rotate_override = None, False, None, None
         while picked is None and not quit_now:
-            raw = input(f"  Pick 1-{len(candidates)} (Enter = default, s = skip, q = quit; "
-                        f"add l/r for side, 90/180/270 to rotate, e.g. '2 r 90'): ").strip().lower()
+            raw_line = input(f"  Pick 1-{custom_index} (Enter = default, s = skip, q = quit; "
+                              f"add l/r for side, 90/180/270 to rotate, e.g. '2 r 90'): ").strip()
+            parts = raw_line.split(None, 1)
+            if parts and parts[0] == str(custom_index):
+                source_input = parts[1].strip() if len(parts) > 1 else \
+                    input("    Image URL or local file path: ").strip()
+                art = build_custom_art(source_input)
+                if art is not None:
+                    picked = {"art": art, "matched": obs["taxon"]["id"]}
+                continue
+
+            raw = raw_line.lower()
             command, num_token, layout, rotate_override, invalid = None, None, None, None, False
             for tok in raw.split():
                 if tok in ("q", "s"):
@@ -1117,7 +1177,7 @@ def run_curate(args):
                 else:
                     invalid = True
             if invalid or (command and (num_token or layout or rotate_override is not None)):
-                print(f"  Not a valid choice - pick 1-{len(candidates)}, s, or q "
+                print(f"  Not a valid choice - pick 1-{custom_index}, s, or q "
                       f"(optionally with l/r and/or a rotation).")
             elif command == "q":
                 quit_now = True
@@ -1131,7 +1191,7 @@ def run_curate(args):
                 try:
                     picked = candidates[int(num_token) - 1]
                 except IndexError:
-                    print(f"  Not a valid choice - pick 1-{len(candidates)}, s, or q "
+                    print(f"  Not a valid choice - pick 1-{custom_index}, s, or q "
                           f"(optionally with l/r and/or a rotation).")
         if quit_now:
             break
