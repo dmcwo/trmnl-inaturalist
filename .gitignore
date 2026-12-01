@@ -5,3 +5,4 @@ __pycache__/
 out/
 review/
 .api_cache.json
+.bhl_api_key
