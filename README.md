@@ -91,7 +91,11 @@ This is the original ingest-then-review flow; keeping it around for fast bulk ca
 
 iNat's own API is already used efficiently - observations are fetched in batches of up to 200 (paginated automatically when `--all` needs more), never one call per observation, and nowhere close to its documented 60/minute, 10,000/day limits.
 
-The real repeat-call cost was Wikidata/Commons/PhyloPic during `--curate`'s "gather every candidate" step: two observations sharing a genus or family would repeat the identical lookup for that shared ancestor, every time, in every session, until something gets promoted into `cache.json`. `.api_cache.json` (gitignored - it's a performance cache, not curated content like `cache.json`) memoizes all three lookups, including misses, across every call and every session. Combined with reusing one `requests.Session()` for connection keep-alive, this is what makes frequent short `--curate` sessions (rather than one long one) cheap to run.
+The real repeat-call cost was Wikidata/Commons/PhyloPic during `--curate`'s "gather every candidate" step: two observations sharing a genus or family would repeat the identical lookup for that shared ancestor, every time, in every session, until something gets promoted into `cache.json`. `.api_cache.json` (gitignored - it's a performance cache, not curated content like `cache.json`) memoizes all three lookups (now BHL too), including misses, across every call and every session. Combined with reusing one `requests.Session()` for connection keep-alive, this is what makes frequent short `--curate` sessions (rather than one long one) cheap to run.
+
+### BHL API key
+
+[BHL's API](https://www.biodiversitylibrary.org/docs/api3.html) needs a free key (note: the docs page itself blocks automated access with a Cloudflare challenge - that's unrelated to the actual API, which works fine once you have a key). Put it in `.bhl_api_key` at the repo root, one line, nothing else - it's gitignored, never committed. An environment variable `BHL_API_KEY` overrides it if set, which is how a GitHub Actions workflow would use it (as a repository secret, injected at runtime - never as a file in the repo) if one ever needs it; nothing currently does, since BHL lookups only happen during `--curate`, which runs locally. No key configured -> that step is just quietly skipped, not an error.
 
 ## Curating
 
@@ -131,8 +135,9 @@ Put `regular.ttf`, `bold.ttf`, and `italic.ttf` in `fonts/`. The bundled files a
 3. If that finds nothing: the same Commons depicts-search without the type/BHL requirement, excluding anything explicitly typed as a photograph or reimported from iNaturalist. Many genuine historical plates simply aren't Wikidata-tagged as "illustration" at all (confirmed by testing - species with real botanical atlas plates often have zero files typed with any artwork statement). This catches those, but can't be made fully precise from Commons' structured data alone, since plenty of files have no type statement at all, typed or not - matches from this tier are labeled "unconfirmed type" in `--curate`'s candidate menu, exactly the kind of thing curatorial review exists to catch.
 4. Repeat steps 2-3 for the genus and family
 5. PhyloPic silhouette (via GBIF name match)
-6. The observation's own photo (skip with `--no-photo-fallback`)
-7. No art: text-only layout
+6. [BHL](https://www.biodiversitylibrary.org/)'s own API, direct - only if `.bhl_api_key` is set up (see "API usage" below); quietly skipped otherwise. Reaches everything in BHL, not just what's been cross-referenced into Wikidata/Commons, scoped to pre-1930 titles. Noisier than everything above it: BHL links "this name is mentioned on this page" and "this page has an illustration" independently, not "this illustration depicts this name" - confirmed by testing, where a modern report's chart and an illustration of a different species mentioned in the same running text both slipped through before the pre-1930 scoping. Also note: BHL serves full page scans, not cropped artwork, so expect a fair amount of surrounding text in frame. Labeled "unconfirmed match" in `--curate` - lean on curatorial review for this one more than any other source.
+7. The observation's own photo (skip with `--no-photo-fallback`)
+8. No art: text-only layout
 
 Even with the photo-specific processing mode (see "Tuning the image"), not every photo comes out well — a genuinely cluttered or low-contrast shot can still look rough at 2-bit. That's exactly what `--curate` is for: compare it against the other options before committing to one.
 

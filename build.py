@@ -90,7 +90,8 @@ def _memoized(section, key, compute):
     global _api_cache
     if _api_cache is None:
         _api_cache = json.loads(API_CACHE_PATH.read_text()) if API_CACHE_PATH.exists() \
-            else {"wikidata": {}, "commons": {}, "phylopic": {}}
+            else {"wikidata": {}, "commons": {}, "phylopic": {}, "bhl": {}}
+        _api_cache.setdefault("bhl", {})  # added after some .api_cache.json files existed
     section_dict = _api_cache[section]
     if key in section_dict:
         return section_dict[key]
@@ -247,6 +248,64 @@ def _phylopic_silhouette_live(scientific_name):
     }
 
 
+BHL_API_KEY_PATH = ROOT / ".bhl_api_key"  # gitignored; see README
+
+
+def _bhl_api_key():
+    return os.environ.get("BHL_API_KEY") or (
+        BHL_API_KEY_PATH.read_text().strip() if BHL_API_KEY_PATH.exists() else None)
+
+
+def _bhl_title_year(date_str):
+    m = re.search(r"\d{4}", date_str or "")
+    return int(m.group()) if m else None
+
+
+def bhl_illustration(scientific_name):
+    """BHL's own API, direct - reaches everything in BHL, not just whatever volunteers
+    have cross-referenced into Wikidata/Commons. Real tradeoff, confirmed by testing:
+    BHL links "this name is mentioned on this page" and "this page has an illustration"
+    independently, not "this illustration depicts this name" - a modern report's chart,
+    or an illustration of a different species mentioned in the same running text, both
+    slipped through in testing. Scoping to pre-1930 titles helps a lot (old natural
+    history books overwhelmingly dedicate one page to one species) but this is still
+    noisier than the Commons tiers or PhyloPic - lean on curatorial review for this one.
+    No API key configured -> quietly unavailable, not an error."""
+    key = _bhl_api_key()
+    if not key:
+        return None
+    return _memoized("bhl", scientific_name, lambda: _bhl_illustration_live(scientific_name, key))
+
+
+def _bhl_illustration_live(scientific_name, key):
+    data = http_json("https://www.biodiversitylibrary.org/api3", {
+        "op": "GetNameMetadata", "name": scientific_name, "format": "json", "apikey": key,
+    })
+    if data.get("Status") != "ok" or not data.get("Result"):
+        return None
+    candidates = []
+    for title in data["Result"][0].get("Titles", []):
+        year = _bhl_title_year(title.get("PublicationDate"))
+        if year is None or year >= 1930:
+            continue
+        for item in title.get("Items", []):
+            for page in item.get("Pages", []):
+                types = [pt["PageTypeName"] for pt in page.get("PageTypes", [])]
+                if "Illustration" in types:
+                    candidates.append((title, page, year))
+    if not candidates:
+        return None
+    title, page, year = random.choice(candidates)
+    return {
+        "source": "bhl",
+        "url": page["FullSizeImageUrl"],
+        "page": page["PageUrl"],
+        "credit": title.get("ShortTitle") or "",
+        "date": str(year),
+        "license": "Public domain",
+    }
+
+
 def inat_photo_art(obs):
     """Fall back to the observation's own photo. Not cached in cache.json - that's keyed
     by taxon, but each observation's photo is specific to that one sighting."""
@@ -311,6 +370,14 @@ def find_art(obs, cache):
     if art:
         cache[str(obs["taxon"]["id"])] = art
         return art, obs["taxon"]["id"]
+    try:
+        art = bhl_illustration(obs["taxon"]["name"])
+    except Exception as e:
+        print(f"  BHL lookup failed: {e}")
+        art = None
+    if art:
+        cache[str(obs["taxon"]["id"])] = art
+        return art, obs["taxon"]["id"]
     return None, None
 
 
@@ -351,6 +418,14 @@ def find_all_art_candidates(obs, cache):
         art = None
     if art:
         candidates.append({"label": "PhyloPic silhouette", "art": art, "matched": obs["taxon"]["id"], "default": False})
+
+    try:
+        art = bhl_illustration(obs["taxon"]["name"])
+    except Exception as e:
+        print(f"  BHL lookup failed: {e}")
+        art = None
+    if art:
+        candidates.append({"label": "BHL (unconfirmed match)", "art": art, "matched": obs["taxon"]["id"], "default": False})
 
     photo_art = inat_photo_art(obs)
     if photo_art:
@@ -936,10 +1011,10 @@ def build_and_archive(obs, art, matched, cache, args, layout=None, rotate_overri
     # 2x preview so you can judge it on a normal monitor; local only, not archived.
     Image.open(target).convert("L").resize((W * 2, H * 2), Image.NEAREST).save(OUT_DIR / "preview@2x.png")
 
-    # A manually chosen Commons/PhyloPic pick becomes that species' default too (same
+    # A manually chosen Commons/PhyloPic/BHL pick becomes that species' default too (same
     # promotion find_art already does for automatic picks) - but not an iNat photo or a
     # local file, which are specific to this one sighting, not the species.
-    if art and art.get("source") in ("commons", "phylopic") and matched is not None:
+    if art and art.get("source") in ("commons", "phylopic", "bhl") and matched is not None:
         cache[str(matched)] = art
 
     entries = json.loads(LIBRARY_INDEX.read_text()) if LIBRARY_INDEX.exists() else []
