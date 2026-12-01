@@ -106,5 +106,15 @@
     "license": "CC BY 2.0",
     "illustration_confidence": "untyped",
     "wikidata": "Q5389331"
+  },
+  "8010": {
+    "source": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Histoire_naturelle_des_oiseaux_d%27Afrique_%2810170826103%29.jpg/1280px-Histoire_naturelle_des_oiseaux_d%27Afrique_%2810170826103%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Histoire_naturelle_des_oiseaux_d%27Afrique_(10170826103).jpg",
+    "credit": "Histoire naturelle des oiseaux d'Afrique (10170826103)",
+    "artist": "Le Vaillant, Fran\u00e7ois",
+    "date": "1799",
+    "license": "Public domain",
+    "wikidata": "Q25357"
   }
 }
