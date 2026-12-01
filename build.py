@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -33,7 +34,8 @@ W, H = 800, 480
 ART_W = 470                      # left panel width for the illustration
 GRAYS = [0, 85, 170, 255]        # 4 levels; check against trmnl.com/api/palettes
 MAX_BYTES = 90_000               # TRMNL OG firmware limit for PNGs
-UA = {"User-Agent": "trmnl-inat-plates/0.1 (personal project; contact: you@example.com)"}
+UA = {"User-Agent": "trmnl-inat-plates/0.1 (personal project; "
+                     "https://github.com/dmcwo/trmnl-inaturalist)"}
 
 ROOT = Path(__file__).parent
 CACHE_PATH = ROOT / "cache.json"
@@ -52,16 +54,29 @@ _session = requests.Session()  # connection keep-alive across the many lookups o
 
 # ---------------------------------------------------------------- data sources
 
+def _get(url, params=None):
+    """One retry after a short pause - Wikimedia's thumbnail CDN in particular has been
+    seen to 403 a request that then succeeds immediately on retry (a cold-cache render,
+    presumably), and a dead candidate in --curate is wasted work for no real reason."""
+    last_exc = None
+    for attempt in range(2):
+        try:
+            r = _session.get(url, params=params, headers=UA, timeout=30)
+            r.raise_for_status()
+            return r
+        except requests.RequestException as e:
+            last_exc = e
+            if attempt == 0:
+                time.sleep(1.5)
+    raise last_exc
+
+
 def http_json(url, params=None):
-    r = _session.get(url, params=params, headers=UA, timeout=20)
-    r.raise_for_status()
-    return r.json()
+    return _get(url, params).json()
 
 
 def http_bytes(url):
-    r = _session.get(url, headers=UA, timeout=30)
-    r.raise_for_status()
-    return r.content
+    return _get(url).content
 
 
 _api_cache = None
@@ -176,6 +191,10 @@ def _commons_illustration_live(qid):
 
 
 def _commons_search(search):
+    # "depicts this taxon" matches any Commons file type, not just images - webm video
+    # clips (with an auto-generated frame as their "thumbnail") were turning up here,
+    # and random.choice() couldn't tell those apart from an actual plate.
+    search += " filetype:bitmap|drawing"
     data = http_json("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": search, "gsrnamespace": 6, "gsrlimit": 10,
@@ -669,7 +688,10 @@ def render_candidate_sheet(candidates):
             canvas.paste(art_img, ((box[0] - art_img.width) // 2, (box[1] - art_img.height) // 2))
             sheet.paste(canvas.resize((tile, tile), Image.NEAREST), (x, y))
         except Exception as e:
-            d.text((x + 8, y + 8), f"(couldn't load: {e})", font=font, fill=0)
+            print(f"  [{i + 1}] {cand['label']}: couldn't load - {e}")
+            msg_font = load_font(12)
+            for line_n, line in enumerate(wrap_capped(d, f"Couldn't load: {e}", msg_font, tile - 16, 6)):
+                d.text((x + 8, y + 8 + line_n * 15), line, font=msg_font, fill=0)
         d.rectangle([x, y, x + tile - 1, y + tile + label_h - 1], outline=170)
         star = " *" if cand.get("default") else ""
         d.text((x + 6, y + tile + 4), f"[{i + 1}] {cand['label']}{star}", font=font, fill=0)
