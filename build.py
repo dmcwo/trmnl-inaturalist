@@ -283,9 +283,13 @@ def bhl_illustration(scientific_name):
     key = _bhl_api_key()
     if not key:
         return []
-    # `or []` normalizes a stale None cached by an earlier version of this function
-    # (before it returned a list) - not just this machine's .api_cache.json, anyone's.
-    return _memoized("bhl", scientific_name, lambda: _bhl_illustration_live(scientific_name, key)) or []
+    # Normalizes stale cache shapes from before this function returned a list - either
+    # None (a cached miss) or a single dict (a cached single match) - not just this
+    # machine's .api_cache.json, anyone's.
+    result = _memoized("bhl", scientific_name, lambda: _bhl_illustration_live(scientific_name, key))
+    if isinstance(result, list):
+        return result
+    return [result] if result else []
 
 
 def _bhl_illustration_live(scientific_name, key):
