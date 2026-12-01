@@ -1,20 +1,20 @@
 {
-  "280290633": {
-    "common_name": "Western Fence Lizard",
-    "taxon_name": "Sceloporus occidentalis",
-    "observed_on": "2025-05-11",
-    "skipped_at": "2026-11-30T23:22:57+00:00"
-  },
   "280293028": {
     "common_name": "California Towhee",
     "taxon_name": "Melozone crissalis",
     "observed_on": "2025-05-11",
-    "skipped_at": "2026-11-30T23:23:17+00:00"
+    "skipped_at": "2026-12-01T05:26:00+00:00"
   },
   "280295149": {
     "common_name": "Rufous, Allen's, and Allied Hummingbirds",
     "taxon_name": "Selasphorus",
     "observed_on": "2025-05-11",
-    "skipped_at": "2026-11-30T23:23:59+00:00"
+    "skipped_at": "2026-12-01T05:26:20+00:00"
+  },
+  "281672822": {
+    "common_name": "Pacific Velvet Ant",
+    "taxon_name": "Dasymutilla aureola",
+    "observed_on": "2025-05-16",
+    "skipped_at": "2026-12-01T05:27:26+00:00"
   }
 }
