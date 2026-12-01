@@ -66,5 +66,15 @@
     "credit": "Silhouette via PhyloPic",
     "artist": "Andy Wilson",
     "license": "CC0"
+  },
+  "10094": {
+    "source": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/The_birds_of_America_%28Pl._168%29_%288571210915%29.jpg/1280px-The_birds_of_America_%28Pl._168%29_%288571210915%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:The_birds_of_America_(Pl._168)_(8571210915).jpg",
+    "credit": "The birds of America (Pl. 168) (8571210915)",
+    "artist": "Audubon, John James; Bowen, John T.",
+    "date": "1841",
+    "license": "Public domain",
+    "wikidata": "Q525818"
   }
 }
