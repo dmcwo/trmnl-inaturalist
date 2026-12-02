@@ -44,8 +44,8 @@ API_CACHE_PATH = ROOT / ".api_cache.json"  # gitignored: memoized Wikidata/Commo
 OUT_DIR = ROOT / "out"            # local scratch (gitignored): monitor preview only
 LIBRARY_DIR = ROOT / "library"     # published archive: one PNG per run, plus latest.png
 LIBRARY_INDEX = LIBRARY_DIR / "index.json"
-CURRENT_PNG = LIBRARY_DIR / "current.png"       # what TRMNL's Alias plugin points at
-ROTATION_STATE = LIBRARY_DIR / "rotation_state.json"  # just {"last_shown": "<file>"}
+NUM_ROTATION_SLOTS = 3  # library/current-1.png .. current-N.png, each its own TRMNL plugin
+ROTATION_STATE = LIBRARY_DIR / "rotation_state.json"  # {"slots": {"1": "<file>", ...}}
 SKIPPED_PATH = LIBRARY_DIR / "skipped.json"  # {"<obs id>": {common_name, taxon_name, ...}}
 REVIEW_DIR = ROOT / "review"        # local scratch (gitignored): --curate's candidate sheet
 
@@ -715,10 +715,10 @@ def main():
                           "Either way .api_cache.json (just a lookup performance cache) "
                           "is left alone. Asks to confirm, then exits.")
     ap.add_argument("--cycle", action="store_true",
-                     help="advance library/current.png to the next eligible entry - "
-                          "chronological round-robin, skipping skip_rotation'd ones. "
-                          "No iNat/Wikidata/Commons calls; what the scheduled GitHub "
-                          "Action runs. Exits after.")
+                     help="advance each of library/current-1.png .. current-N.png to its "
+                          "next eligible entry - chronological round-robin, staggered "
+                          "across slots, skipping skip_rotation'd ones. No iNat/Wikidata/"
+                          "Commons calls; what the scheduled GitHub Action runs. Exits after.")
     ap.add_argument("--revisit-skipped", action="store_true",
                      help="with --curate, review exactly the observations you previously "
                           "skipped (library/skipped.json) instead of the usual queue")
@@ -853,10 +853,17 @@ def write_contact_sheet():
 
 
 def run_cycle():
-    """Advance library/current.png to the next eligible entry, chronological round-robin
-    (filenames already sort by date) so every curated entry is shown once before any
-    repeat. Newly curated entries just slot into their date position automatically.
-    Pure local file ops - no network calls, nothing to break on a schedule."""
+    """Advance each of library/current-1.png .. current-N.png (NUM_ROTATION_SLOTS) to its
+    next eligible entry, chronological round-robin (filenames already sort by date) so
+    every curated entry is shown once before any repeat. Newly curated entries just slot
+    into their date position automatically. Pure local file ops - no network calls,
+    nothing to break on a schedule.
+
+    Slots advance independently (one entry forward each, every call) but start staggered
+    across the library - evenly spaced by NUM_ROTATION_SLOTS - so pointing N separate
+    TRMNL plugins at the N files shows N different entries at once, not the same one
+    repeated N times, letting the device's own (fast, free) playlist cycling provide
+    variety between this script's (slow) content-refresh runs."""
     entries = json.loads(LIBRARY_INDEX.read_text()) if LIBRARY_INDEX.exists() else []
     eligible = sorted(
         e["file"] for e in entries
@@ -867,15 +874,24 @@ def run_cycle():
         return
 
     state = json.loads(ROTATION_STATE.read_text()) if ROTATION_STATE.exists() else {}
-    try:
-        next_index = (eligible.index(state.get("last_shown")) + 1) % len(eligible)
-    except ValueError:
-        next_index = 0  # never shown, or that entry is gone/skip_rotation'd since
-    chosen = eligible[next_index]
+    slots = state.get("slots", {})
+    if not slots and state.get("last_shown"):
+        slots = {"1": state["last_shown"]}  # migrate the old single-slot format
 
-    shutil.copyfile(LIBRARY_DIR / chosen, CURRENT_PNG)
-    ROTATION_STATE.write_text(json.dumps({"last_shown": chosen}, indent=2))
-    print(f"Now showing {chosen} ({next_index + 1}/{len(eligible)} in rotation)")
+    for i in range(1, NUM_ROTATION_SLOTS + 1):
+        key = str(i)
+        seed = (i - 1) * len(eligible) // NUM_ROTATION_SLOTS
+        try:
+            next_index = (eligible.index(slots[key]) + 1) % len(eligible)
+        except (KeyError, ValueError):
+            next_index = seed  # never shown, or that entry is gone/skip_rotation'd since
+        chosen = eligible[next_index]
+
+        shutil.copyfile(LIBRARY_DIR / chosen, LIBRARY_DIR / f"current-{i}.png")
+        slots[key] = chosen
+        print(f"Slot {i}: now showing {chosen} ({next_index + 1}/{len(eligible)} in rotation)")
+
+    ROTATION_STATE.write_text(json.dumps({"slots": slots}, indent=2))
 
 
 def run_reset(scope):

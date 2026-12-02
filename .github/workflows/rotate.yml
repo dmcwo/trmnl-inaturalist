@@ -1,17 +1,21 @@
 name: Rotate current plate
 
-# Advances library/current.png to the next curated entry (chronological round-robin;
+# Advances library/current-1.png .. current-N.png (NUM_ROTATION_SLOTS in build.py) to
+# each slot's next curated entry (chronological round-robin, staggered across slots;
 # see build.py --cycle). --cycle itself makes no iNat/Wikidata/Commons calls and does
 # no image processing - but build.py still imports numpy/Pillow/requests at the top
 # of the file unconditionally, so they still need installing to run any command at all.
 
 on:
   schedule:
-    # Every 20 minutes, offset from :00/:20/:40 to avoid the top-of-hour pile-up that
-    # GitHub's scheduler sees from everyone else's crons (schedules are best-effort,
-    # not exact - exact timing doesn't matter for this anyway).
-    - cron: "3,23,43 * * * *"
-  workflow_dispatch: 
+    # Every 10 minutes, offset from the top of the hour to avoid the pile-up that
+    # GitHub's scheduler sees from everyone else's on-the-dot crons (schedules are
+    # best-effort, not exact - exact timing doesn't matter for this anyway). Much
+    # below ~5 min and GitHub's scheduled triggers get unreliable/delayed, so this
+    # is close to the floor for how fast this can usefully be without pairing it
+    # with more rotation slots instead (see "Rotating the displayed plate" in the README).
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -40,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add library/current.png library/rotation_state.json
+          git add library/current-*.png library/rotation_state.json
           if git diff --staged --quiet; then
             echo "Nothing changed."
             exit 0
