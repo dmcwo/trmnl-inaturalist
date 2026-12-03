@@ -3,24 +3,36 @@
     "common_name": "Pacific Velvet Ant",
     "taxon_name": "Dasymutilla aureola",
     "observed_on": "2025-05-16",
-    "skipped_at": "2026-12-01T22:11:20+00:00"
+    "skipped_at": "2026-12-03T21:47:57+00:00"
   },
   "280293028": {
     "common_name": "California Towhee",
     "taxon_name": "Melozone crissalis",
     "observed_on": "2025-05-11",
-    "skipped_at": "2026-12-01T22:11:08+00:00"
+    "skipped_at": "2026-12-03T21:47:50+00:00"
   },
   "283981884": {
     "common_name": "Western Fence Lizard",
     "taxon_name": "Sceloporus occidentalis",
     "observed_on": "2025-05-24",
-    "skipped_at": "2026-12-01T22:19:49+00:00"
+    "skipped_at": "2026-12-03T21:49:32+00:00"
   },
   "283983980": {
     "common_name": "Apsena",
     "taxon_name": "Apsena",
     "observed_on": "2025-05-24",
-    "skipped_at": "2026-12-01T22:22:55+00:00"
+    "skipped_at": "2026-12-03T21:49:42+00:00"
+  },
+  "283983684": {
+    "common_name": "Pentagramma",
+    "taxon_name": "Pentagramma",
+    "observed_on": "2025-05-24",
+    "skipped_at": "2026-12-03T21:50:06+00:00"
+  },
+  "283988520": {
+    "common_name": "rabbit-tobaccos",
+    "taxon_name": "Pseudognaphalium",
+    "observed_on": "2025-05-24",
+    "skipped_at": "2026-12-03T21:51:46+00:00"
   }
 }

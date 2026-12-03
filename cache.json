@@ -116,5 +116,16 @@
     "date": "1799",
     "license": "Public domain",
     "wikidata": "Q25357"
+  },
+  "6912": {
+    "source": "commons",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Duck_%28PSF%29.png/1280px-Duck_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Duck_(PSF).png",
+    "credit": "Duck (PSF)",
+    "artist": "Pearson Scott Foresman",
+    "date": "",
+    "license": "Public domain",
+    "illustration_confidence": "untyped",
+    "wikidata": "Q7556"
   }
 }

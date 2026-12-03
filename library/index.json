@@ -1,5 +1,217 @@
 [
   {
+    "file": "2025-05-30-bernardino-blue-285521617.png",
+    "generated_at": "2026-12-03T21:55:42+00:00",
+    "bytes": 23706,
+    "observation": {
+      "id": 285521617,
+      "observed_on": "2025-05-30",
+      "place_guess": "Mira Mesa, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 59159,
+      "name": "Euphilotes bernardino",
+      "common_name": "Bernardino Blue",
+      "matched_id": 59159
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/513218127/large.jpg",
+      "page": "https://www.inaturalist.org/observations/285521617",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-25-great-egret-284378309.png",
+    "generated_at": "2026-12-03T21:55:00+00:00",
+    "bytes": 41713,
+    "observation": {
+      "id": 284378309,
+      "observed_on": "2025-05-25",
+      "place_guess": "Cardiff, Encinitas, CA 92007, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 144455,
+      "name": "Ardea alba",
+      "common_name": "Great Egret",
+      "matched_id": 144455
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511062567/large.jpg",
+      "page": "https://www.inaturalist.org/observations/284378309",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-25-double-crested-cormorant-284378308.png",
+    "generated_at": "2026-12-03T21:52:54+00:00",
+    "bytes": 32423,
+    "observation": {
+      "id": 284378308,
+      "observed_on": "2025-05-25",
+      "place_guess": "Cardiff, Encinitas, CA 92007, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 1454382,
+      "name": "Nannopterum auritum",
+      "common_name": "Double-crested Cormorant",
+      "matched_id": 1454382
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511062529/large.jpg",
+      "page": "https://www.inaturalist.org/observations/284378308",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-25-gadwall-284378307.png",
+    "generated_at": "2026-12-03T21:52:20+00:00",
+    "bytes": 14225,
+    "observation": {
+      "id": 284378307,
+      "observed_on": "2025-05-25",
+      "place_guess": "Cardiff, Encinitas, CA 92007, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 558439,
+      "name": "Mareca strepera",
+      "common_name": "Gadwall",
+      "matched_id": 6912
+    },
+    "art": {
+      "source": "commons",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Duck_%28PSF%29.png/1280px-Duck_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Duck_(PSF).png",
+      "credit": "Duck (PSF)",
+      "artist": "Pearson Scott Foresman",
+      "date": "",
+      "license": "Public domain",
+      "illustration_confidence": "untyped",
+      "wikidata": "Q7556"
+    },
+    "note": "Plate shows a related taxon (matched higher in the tree)",
+    "layout": "right"
+  },
+  {
+    "file": "2025-05-24-great-basin-fence-lizard-283988278.png",
+    "generated_at": "2026-12-03T21:51:25+00:00",
+    "bytes": 25341,
+    "observation": {
+      "id": 283988278,
+      "observed_on": "2025-05-24",
+      "place_guess": "Lake Murray, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 36207,
+      "name": "Sceloporus occidentalis longipes",
+      "common_name": "Great Basin Fence Lizard",
+      "matched_id": 36207
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/510328713/large.jpg",
+      "page": "https://www.inaturalist.org/observations/283988278",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-24-great-basin-fence-lizard-283986062.png",
+    "generated_at": "2026-12-03T21:51:10+00:00",
+    "bytes": 29599,
+    "observation": {
+      "id": 283986062,
+      "observed_on": "2025-05-24",
+      "place_guess": "Lake Murray, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 36207,
+      "name": "Sceloporus occidentalis longipes",
+      "common_name": "Great Basin Fence Lizard",
+      "matched_id": 36207
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/510325131/large.jpg",
+      "page": "https://www.inaturalist.org/observations/283986062",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-24-anna-s-hummingbird-283985101.png",
+    "generated_at": "2026-12-03T21:50:54+00:00",
+    "bytes": 29135,
+    "observation": {
+      "id": 283985101,
+      "observed_on": "2025-05-24",
+      "place_guess": "Lake Murray, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 6317,
+      "name": "Calypte anna",
+      "common_name": "Anna's Hummingbird",
+      "matched_id": 6317
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/510323661/large.jpg",
+      "page": "https://www.inaturalist.org/observations/283985101",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
+    "file": "2025-05-24-western-fence-lizard-283984411.png",
+    "generated_at": "2026-12-03T21:50:25+00:00",
+    "bytes": 35192,
+    "observation": {
+      "id": 283984411,
+      "observed_on": "2025-05-24",
+      "place_guess": "Lake Murray, San Diego, CA, USA",
+      "observer": "dmcwo"
+    },
+    "taxon": {
+      "id": 36204,
+      "name": "Sceloporus occidentalis",
+      "common_name": "Western Fence Lizard",
+      "matched_id": 36204
+    },
+    "art": {
+      "source": "inat",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/510322528/large.jpg",
+      "page": "https://www.inaturalist.org/observations/283984411",
+      "credit": "Your observation photo",
+      "artist": "(c) dmcwo, some rights reserved (CC BY-NC)"
+    },
+    "note": "",
+    "layout": "left"
+  },
+  {
     "file": "2025-05-24-common-raven-283982117.png",
     "generated_at": "2026-12-01T22:22:14+00:00",
     "bytes": 14637,
